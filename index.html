@@ -1,1 +1,116 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earn BD - Online Earning</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f2f6f5;color:#18352c}
+header{background:#073f32;color:white;padding:22px 18px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold}
+.tag{font-size:12px;background:#17634d;padding:7px 12px;border-radius:20px}
+.welcome{margin-top:24px;font-size:14px;color:#c9e7da}
+.balance{font-size:34px;font-weight:bold;margin-top:8px}
+.sub{font-size:12px;color:#b7d6ca;margin-top:5px}
+.container{padding:18px;max-width:550px;margin:auto}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.card{background:white;border-radius:16px;padding:17px;box-shadow:0 3px 12px #00000009}
+.card small{color:#788c83}
+.card h2{margin-top:10px;font-size:22px}
+.section{margin-top:25px;font-size:18px;font-weight:bold}
+.task{display:flex;align-items:center;gap:13px;margin-top:13px}
+.emoji{font-size:25px;background:#e8f5ef;padding:12px;border-radius:12px}
+.taskinfo{flex:1}
+.taskinfo strong{font-size:15px}
+.taskinfo p{font-size:12px;color:#809087;margin-top:5px}
+.btn{background:#087c59;color:white;border:0;border-radius:10px;padding:11px 14px;font-weight:bold}
+button{cursor:pointer}
+.refbox{background:white;padding:17px;border-radius:16px;margin-top:13px}
+.refbox p{font-size:13px;color:#718078;margin:10px 0}
+.refurl{background:#f0f5f2;padding:12px;border-radius:8px;word-break:break-all;font-size:12px}
+.full{width:100%;margin-top:12px}
+.withdraw{background:#073f32;color:white;border-radius:16px;padding:18px;margin-top:22px}
+.withdraw p{font-size:13px;color:#c5ded4;margin-top:8px}
+footer{text-align:center;padding:25px;color:#89968f;font-size:12px}
+.notice{font-size:11px;color:#8b7560;margin-top:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="logo">💚 Earn BD</div>
+  <div class="tag">DEMO WEBSITE</div>
+ </div>
+ <div class="welcome">স্বাগতম! আপনার ড্যাশবোর্ডে</div>
+ <div class="balance">৳ 0.00</div>
+ <div class="sub">বর্তমান ব্যালেন্স (ডেমো)</div>
+</header>
 
+<main class="container">
+ <div class="stats">
+  <div class="card">
+   <small>মোট আয়</small>
+   <h2>৳ 0.00</h2>
+  </div>
+  <div class="card">
+   <small>রেফারেল সদস্য</small>
+   <h2>0 জন</h2>
+  </div>
+ </div>
+
+ <div class="section">🚀 আয় করার কাজ</div>
+
+ <div class="card task">
+  <div class="emoji">📺</div>
+  <div class="taskinfo">
+   <strong>বিজ্ঞাপন দেখুন</strong>
+   <p>অনুমোদিত রিওয়ার্ড বিজ্ঞাপন</p>
+  </div>
+  <button class="btn" onclick="alert('বিজ্ঞাপন ব্যবস্থা এখনো চালু হয়নি।')">দেখুন</button>
+ </div>
+
+ <div class="card task">
+  <div class="emoji">👥</div>
+  <div class="taskinfo">
+   <strong>বন্ধুকে আমন্ত্রণ করুন</strong>
+   <p>আপনার রেফারেল লিংক শেয়ার করুন</p>
+  </div>
+  <button class="btn" onclick="shareLink()">শেয়ার</button>
+ </div>
+
+ <div class="section">🔗 আমার রেফারেল লিংক</div>
+ <div class="refbox">
+  <strong>বন্ধুদের আমন্ত্রণ করুন</strong>
+  <p>আপনার লিংক বন্ধুদের সঙ্গে শেয়ার করুন।</p>
+  <div class="refurl" id="refLink">ওয়েবসাইট প্রকাশের পর লিংক তৈরি হবে</div>
+  <button class="btn full" onclick="copyLink()">লিংক কপি করুন</button>
+ </div>
+
+ <div class="withdraw">
+  <h3>💰 টাকা উত্তোলন</h3>
+  <p>বিকাশ ও নগদ পেমেন্টের আবেদন ব্যবস্থা ভবিষ্যতে যুক্ত হবে।</p>
+  <button class="btn full" onclick="alert('পেমেন্ট ব্যবস্থা এখনো চালু হয়নি।')">Withdraw</button>
+ </div>
+
+ <p class="notice">এটি একটি প্রাথমিক ডেমো। এখানে কোনো প্রকৃত আয়, বিজ্ঞাপন বা টাকা উত্তোলন চালু নেই।</p>
+</main>
+
+<footer>© 2026 Earn BD | All Rights Reserved</footer>
+
+<script>
+function copyLink(){
+ const link=document.getElementById('refLink').innerText;
+ if(link.startsWith('http')){
+  navigator.clipboard.writeText(link).then(()=>alert('লিংক কপি হয়েছে!'));
+ }else{
+  alert('ওয়েবসাইট প্রকাশের পর রেফারেল লিংক তৈরি হবে।');
+ }
+}
+function shareLink(){
+ alert('ওয়েবসাইট প্রকাশের পর বন্ধুদের সঙ্গে লিংক শেয়ার করতে পারবেন।');
+}
+</script>
+</body>
+  </html>
